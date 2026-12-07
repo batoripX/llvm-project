@@ -933,6 +933,17 @@ void test_copysign()
     static_assert((std::is_same<decltype(std::copysign((int)0, (int)0)), double>::value), "");
     static_assert((std::is_same<decltype(copysign(Ambiguous(), Ambiguous())), Ambiguous>::value), "");
     assert(std::copysign(1,1) == 1);
+#if TEST_STD_VER >= 23
+    static_assert(std::copysign(1.0f, -2.0f) == -1.0f);
+    static_assert(std::copysign(-1.0f, 2.0f) == 1.0f);
+    static_assert(std::copysign(1.0, -2.0) == -1.0);
+    static_assert(std::copysign(-1.0, 2.0) == 1.0);
+    static_assert(std::copysign(1.0L, -2.0L) == -1.0L);
+    static_assert(std::copysign(-1.0L, 2.0L) == 1.0L);
+    static_assert(std::copysign(1, -2) == -1.0);
+    static_assert(std::copysign(1, -2.0f) == -1.0);
+    static_assert(std::copysign(1.0f, -2.0L) == -1.0L);
+#endif
 }
 
 void test_erf()
